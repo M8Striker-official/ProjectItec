@@ -9,8 +9,8 @@ public class EvenAndOdd {
         int odd_count = 0;
 
         System.out.println("Enter 10 numbers");
-        for (x = 0; x < numbers; x++) {
-            System.out.print("Enter "+(x+1)+ ": ");
+        for (x = 1; x <= numbers; x++) {
+            System.out.print("Enter "+(x)+ ": ");
             int num = input.nextInt();
 
             if (num % 2 == 0) {
