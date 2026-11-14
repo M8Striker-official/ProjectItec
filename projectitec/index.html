@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Overview | MediQueue</title>
+</head>
+<body>
+
+    <!-- 1. UTILITY BAR: thin strip at the very top, holds the view switch -->
+    <div class="utility-bar">
+        <div class="wrap utility-inner">
+            <span>
+                <span class="story">Open 24/7 · Emergency Care Available</span>
+                <span class="os">Kernel Mode: Simulation Running</span>
+            </span>
+
+            <!-- VIEW SWITCH: unchecked = Story View, checked = OS View -->
+            <div class="topbar-right">
+                <span class="switch-label">Story View</span>
+                <label class="switch">
+                    <input type="checkbox" id="viewSwitch">
+                    <span class="slider"></span>
+                </label>
+                <span class="switch-label">OS View</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. SITE HEADER: logo + navigation (replaces the sidebar) -->
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <div class="logo">
+                <span class="logo-cross"></span>
+                <span class="logo-text">MediQueue</span>
+            </div>
+
+            <nav class="main-nav">
+                <a class="active" href="index.html">Overview</a>
+                <a href="Processes.html">
+                    <span class="story">Patient Cases</span><span class="os">Processes</span>
+                </a>
+                <a href="Threads.html">
+                    <span class="story">Medical Tasks</span><span class="os">Threads</span>
+                </a>
+                <a href="Scheduler.html">
+                    <span class="story">Triage Coordinator</span><span class="os">Scheduler</span>
+                </a>
+                <a href="KernelLogs.html">
+                    <span class="story">Hospital Logs</span><span class="os">Kernel Logs</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 3. Front: welcome message + Front Desk (controls) -->
+        <section class="hero">
+            <div class="wrap hero-inner">
+
+                <div class="hero-text">
+                    <p class="eyebrow">
+                        <span class="story">Patient Care Center</span>
+                        <span class="os">CPU Scheduling Simulator</span>
+                    </p>
+                    <h1>
+                        <span class="story">Welcome to MediQueue Hospital</span>
+                        <span class="os">Kernel Control Center</span>
+                    </h1>
+                    <p class="hero-sub">
+                        <span class="story">Watch how patients are checked in, called to the doctor, and discharged, one moment at a time.</span>
+                        <span class="os">Watch how processes are admitted, scheduled on the CPU, and terminated, one time unit at a time.</span>
+                    </p>
+                </div>
+
+                <!-- CONTROLS: the "Front Desk" -->
+                <div class="front-desk area-controls">
+                    <h2 class="desk-title">
+                        <span class="story">Front Desk</span>
+                        <span class="os">Control Panel</span>
+                    </h2>
+
+                    <div class="desk-fields">
+                        <label>
+                            <span class="field-name">
+                                <span class="story">Triage Method</span><span class="os">Scheduler</span>
+                            </span>
+                            <select>
+                                <option>FCFS</option>
+                                <option>SJF</option>
+                                <option>Round Robin</option>
+                                <option>Priority</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span class="field-name">
+                                <span class="story">Consultation Slot</span><span class="os">Time Quantum</span>
+                            </span>
+                            <input type="number" value="2" min="1">
+                        </label>
+                    </div>
+
+                    <div class="desk-buttons">
+                        <button class="btn primary">Start</button>
+                        <button class="btn">Pause</button>
+                        <button class="btn">Step</button>
+                        <button class="btn">Reset</button>
+                    </div>
+
+                    <p class="clock">Time: 0</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. HOSPITAL FLOOR: the live action -->
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>
+                        <span class="story">Hospital Floor</span>
+                        <span class="os">System Activity</span>
+                    </h2>
+                    <p>
+                        <span class="story">Who is being treated, who is waiting, and how the day is going.</span>
+                        <span class="os">What the CPU is running, what is queued, and how the system performs.</span>
+                    </p>
+                </div>
+
+                <div class="floor">
+
+                    <!-- NOW SERVING (CPU) -->
+                    <div class="now-serving area-cpu">
+                        <p class="board-label">
+                            <span class="story">Now Serving</span><span class="os">CPU</span>
+                        </p>
+                        <p class="board-room">
+                            <span class="story">Treatment Room</span><span class="os">Running</span>
+                        </p>
+                        <p class="board-status">
+                            <span class="story">Doctor free</span><span class="os">CPU idle</span>
+                        </p>
+                    </div>
+
+                    <!-- WAITING ROOM (READY QUEUE) -->
+                    <div class="waiting-room area-ready">
+                        <h3 class="panel-title">
+                            <span class="story">Waiting Room</span><span class="os">Ready Queue</span>
+                        </h3>
+                        <div class="queue">—</div>
+                    </div>
+
+                    <!-- METRICS -->
+                    <div class="report area-metrics">
+                        <h3 class="panel-title">
+                            <span class="story">Daily Report</span><span class="os">Metrics</span>
+                        </h3>
+                        <div class="stats">
+                            <div class="stat"><span class="big-number">–</span>Avg waiting</div>
+                            <div class="stat"><span class="big-number">–</span>Avg turnaround</div>
+                            <div class="stat"><span class="big-number">–</span>Avg response</div>
+                            <div class="stat"><span class="big-number">0</span>Context switches</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DOCTOR'S SCHEDULE (GANTT) -->
+        <section class="section alt">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>
+                        <span class="story">Doctor's Schedule</span>
+                        <span class="os">Gantt Chart</span>
+                    </h2>
+                    <p>
+                        <span class="story">The order in which patients were seen.</span>
+                        <span class="os">The order in which processes used the CPU.</span>
+                    </p>
+                </div>
+                <div class="timeline area-timeline"></div>
+            </div>
+        </section>
+
+        <!-- 6. PATIENT RECORDS (PCB TABLE) -->
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>
+                        <span class="story">Patient Records</span>
+                        <span class="os">Process Control Blocks (PCB)</span>
+                    </h2>
+                    <p>
+                        <span class="story">Every patient's chart, updated as the day goes on.</span>
+                        <span class="os">Every process's data, updated every time unit.</span>
+                    </p>
+                </div>
+
+                <div class="records area-patients">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><span class="story">Patient</span><span class="os">PID</span></th>
+                                    <th><span class="story">Status</span><span class="os">State</span></th>
+                                    <th><span class="story">Severity</span><span class="os">Priority</span></th>
+                                    <th><span class="story">Arrived</span><span class="os">Arrival</span></th>
+                                    <th><span class="story">Treatment Time</span><span class="os">Burst</span></th>
+                                    <th><span class="story">Time Left</span><span class="os">Remaining</span></th>
+                                    <th><span class="story">Waited</span><span class="os">Waiting</span></th>
+                                    <th><span class="story">Total Stay</span><span class="os">Turnaround</span></th>
+                                    <th><span class="story">First Seen</span><span class="os">Response</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b><span class="story">Patient A</span><span class="os">P1</span></b></td>
+                                    <td><span class="pill"><span class="story">Not yet arrived</span><span class="os">NEW</span></span></td>
+                                    <td>3</td><td>0</td><td>5</td><td>5</td><td>–</td><td>–</td><td>–</td>
+                                </tr>
+                                <tr>
+                                    <td><b><span class="story">Patient B</span><span class="os">P2</span></b></td>
+                                    <td><span class="pill"><span class="story">Not yet arrived</span><span class="os">NEW</span></span></td>
+                                    <td>1</td><td>1</td><td>3</td><td>3</td><td>–</td><td>–</td><td>–</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. NURSE'S NOTES (LOG) -->
+        <section class="section alt">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>
+                        <span class="story">Nurse's Notes</span>
+                        <span class="os">Kernel Log</span>
+                    </h2>
+                    <p>
+                        <span class="story">A running diary of everything that happens in the hospital.</span>
+                        <span class="os">A running record of every kernel event.</span>
+                    </p>
+                </div>
+                <div class="notes area-log">
+                    <div class="log-box"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>MediQueue · ITEC 55 Story Kernel Project</span>
+            <span>
+                <span class="story">Hospital Scenario</span>
+                <span class="os">OS Simulation</span>
+            </span>
+        </div>
+    </footer>
+
+</body>
+</html>
