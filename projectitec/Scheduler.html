@@ -1,15 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="style.css">
-	<title>Scheduler | MediQueue</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Scheduler | MediQueue</title>
 </head>
 <body>
-	<div class="layout">
-		<aside class="sidebar"><h2>MediQueue</h2><nav><a href="index.html">Overview</a><a href="Processes.html">Processes</a><a href="Threads.html">Threads</a><a class="active" href="Scheduler.html">Scheduler</a><a href="KernelLogs.html">Kernel Logs</a></nav></aside>
-		<div class="main"><header class="topbar"><div class="user-info"><h1>Hospital Operations Center</h1></div></header><main class="content"><h1>Scheduler</h1><p>View the current queue and task priorities.</p><div class="cards"><div class="card">Emergency Queue <strong>Priority 1</strong></div><div class="card">Appointments <strong>Priority 2</strong></div><div class="card">Reporting <strong>Priority 3</strong></div></div></main></div>
-	</div>
+
+    <div class="utility-bar">
+        <div class="wrap utility-inner">
+            <span>
+                <span class="story">Open 24/7 · Emergency Care Available</span>
+                <span class="os">Kernel Mode: Simulation Running</span>
+            </span>
+            <div class="topbar-right">
+                <span class="switch-label">Story View</span>
+                <label class="switch">
+                    <input type="checkbox" id="viewSwitch">
+                    <span class="slider"></span>
+                </label>
+                <span class="switch-label">OS View</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <div class="logo">
+                <span class="logo-cross"></span>
+                <span class="logo-text">MediQueue</span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">Overview</a>
+                <a href="Processes.html"><span class="story">Patient Cases</span><span class="os">Processes</span></a>
+                <a href="Threads.html"><span class="story">Medical Tasks</span><span class="os">Threads</span></a>
+                <a class="active" href="Scheduler.html"><span class="story">Triage Coordinator</span><span class="os">Scheduler</span></a>
+                <a href="KernelLogs.html"><span class="story">Hospital Logs</span><span class="os">Kernel Logs</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="wrap">
+                <h1><span class="story">Triage Coordinator</span><span class="os">Scheduler</span></h1>
+                <p>
+                    <span class="story">See which queue is served first and how urgent each one is.</span>
+                    <span class="os">View the current queues and task priorities.</span>
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <span class="info-name">Emergency Queue</span>
+                        <span class="info-value"><span class="story">Severity</span><span class="os">Priority</span> 1</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-name">Appointments</span>
+                        <span class="info-value"><span class="story">Severity</span><span class="os">Priority</span> 2</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-name">Reporting</span>
+                        <span class="info-value"><span class="story">Severity</span><span class="os">Priority</span> 3</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>MediQueue · ITEC 55 Story Kernel Project</span>
+            <span><span class="story">Hospital Scenario</span><span class="os">OS Simulation</span></span>
+        </div>
+    </footer>
+
 </body>
 </html>
