@@ -1,0 +1,236 @@
+
+/* MediQueue Threads / CPU-I/O extension */
+.sim-panel{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 8px 24px rgba(18,32,86,.06)
+}
+.sim-controls{
+    display:flex;
+    align-items:end;gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:18px
+}
+.sim-controls label{
+    display:grid;
+    gap:6px;
+    font-size:.8rem;
+    color:var(--muted);
+    font-weight:600
+}
+.sim-controls select,.sim-controls input{
+    min-width:120px;
+    padding:10px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--bg);
+    font:inherit;color:var(--ink)
+}
+.sim-clock{
+    margin-left:auto;
+    font-weight:700;
+    color:var(--primary);
+    padding:10px
+}
+.status-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin:18px 0 26px
+}
+.status-card{
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px;
+    min-width:0
+}
+.status-label{
+    display:block;
+    font-size:.75rem;
+    color:var(--muted);
+    margin-bottom:8px
+}
+.status-card strong{
+    font-size:1.05rem;
+    color:var(--primary);
+    overflow-wrap:anywhere
+}
+.section-head.compact{
+    margin:22px 0 10px
+}
+.section-head.compact h3{
+    margin:0;
+    color:var(--primary)
+}
+.section-head.compact p{
+    margin:5px 0 0;
+    color:var(--muted);
+    font-size:.85rem
+}
+.lane-title{
+    font-weight:700;
+    font-size:.8rem;
+    margin:12px 0 6px;
+    color:var(--muted)
+}
+.burst-lane{
+    display:flex;
+    gap:4px;
+    min-height:48px;
+    padding:6px;
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow-x:auto
+}
+.burst-block{
+    flex:1 0 70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:7px;
+    background:#d9eafe;
+    color:#174a82;
+    font-weight:700;
+    font-size:.78rem;
+    min-height:34px
+}
+.burst-block:nth-child(2n){
+    background:#e6e0ff;
+    color:#4b348e
+}
+.empty-lane{
+    color:var(--muted);
+    font-size:.8rem;
+    padding:8px
+}
+.state-explainer{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:18px;
+    font-size:.78rem;
+    color:var(--muted)
+}
+.state-dot{
+    display:inline-block;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    margin-right:5px
+}
+.state-dot.ready{
+    background:#eab308
+}
+.state-dot.running{
+    background:#16a34a
+}
+.state-dot.blocked{
+    background:#8b5cf6
+}
+.state-dot.terminated{
+    background:#64748b
+}
+.sim-note{
+    font-size:.85rem;
+    color:var(--muted);
+    margin:16px 0 0
+}
+.tcb-table{
+    min-width:800px
+}
+.tcb-table td small{
+    display:block;
+    color:var(--muted);
+    font-size:.72rem;
+    margin-top:3px
+}
+.tcb-table td:last-child{
+    line-height:1.7;
+    font-size:.78rem
+}
+.thread-state{
+    display:inline-block;
+    border-radius:99px;
+    padding:4px 9px;
+    font-size:.72rem;
+    font-weight:700;
+    background:#fef3c7;
+    color:#92400e
+}
+.thread-state.running{
+    background:#dcfce7;
+    color:#166534
+}
+.thread-state.blocked{
+    background:#ede9fe;
+    color:#5b21b6
+}
+.thread-state.terminated{
+    background:#e2e8f0;
+    color:#334155
+}
+.resource-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px
+}
+.resource-card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px;
+    background:#fff
+}
+.resource-icon{
+    font-size:1.4rem;
+    color:var(--secondary)
+}
+.resource-card h3{
+    font-size:1rem;
+    color:var(--primary);
+    margin:10px 0 6px
+}
+.resource-card p{
+    font-size:.82rem;
+    color:var(--muted);
+    line-height:1.5;
+    min-height:50px
+}
+.resource-card small{
+    font-size:.72rem;
+    color:var(--primary);
+    font-weight:700
+}
+.private-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px
+}
+.private-grid div{
+    display:grid;
+    gap:6px;
+    padding:16px;
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:12px
+}
+.private-grid b{
+    color:var(--primary)
+}
+.private-grid span{
+    font-size:.82rem;
+    color:var(--muted)
+}
+
+@media(max-width:800px){
+    .status-grid,
+    .resource-grid{grid-template-columns:repeat(2,1fr)}
+    .private-grid{grid-template-columns:1fr}
+    .sim-clock{margin-left:0}}
+@media(max-width:520px){
+    .status-grid,
+    .resource-grid{grid-template-columns:1fr}
+    .sim-panel{padding:14px}}

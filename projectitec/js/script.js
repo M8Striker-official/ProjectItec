@@ -16,7 +16,11 @@ const cpuStatus = document.querySelector(".board-status");
 const queueDisplay = document.querySelector(".queue");
 const timeline = document.querySelector(".timeline");
 const logBox = document.querySelector(".log-box");
-const tableRows = document.querySelectorAll(".records tbody tr");
+let tableRows = [];   // rebuilt by buildTable(), because patients can be added
+const addButton = document.querySelector("#addBtn");
+const backButton = document.querySelector("#backBtn");
+const slider = document.querySelector("#tm");      // Time Machine slider
+const note = document.querySelector("#note");
 const metricNumbers = document.querySelectorAll(".stats .big-number");
 
 let processes = [];
@@ -24,20 +28,77 @@ let schedule = [];
 let currentTime = 0;
 let timer = null;
 
-// Read process details from the table in index.html.
-function readProcessesFromTable() {
-    processes = Array.from(tableRows).map((row, index) => {
-        const cells = row.querySelectorAll("td");
+// NEW: the patient list is the data. The table is drawn from it.
+// burst = treatment time, priority = severity (null = not given yet), parent = patient number or null
+let patients = [
+    { name: "Patient A", priority: 3, arrival: 0, burst: 5, parent: null },
+    { name: "Patient B", priority: 1, arrival: 1, burst: 3, parent: null },
+];
 
-        return {
-            id: index,
-            pid: cells[0].querySelector(".os")?.textContent.trim() || `P${index + 1}`,
-            name: cells[0].querySelector(".story")?.textContent.trim() || `Patient ${index + 1}`,
-            priority: Number(cells[2].textContent.trim()),
-            arrival: Number(cells[3].textContent.trim()),
-            burst: Number(cells[4].textContent.trim())
-        };
-    });
+let logs = [];      // log lines with their time, so rewinding can hide future ones
+let maxTime = 0;    // furthest time reached (to know when we are viewing the past)
+
+const storyWords = {
+    NEW: "Not yet arrived",
+    READY: "In waiting room",
+    RUNNING: "With doctor",
+    DONE: "Discharged"
+};
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+}
+
+// Text that shows in both views.
+function two(story, os) {
+    return `<span class="story">${story}</span><span class="os">${os}</span>`;
+}
+
+// Name of a patient in both views.
+function nameOf(index) {
+    return two(escapeHTML(patients[index].name), "P" + (index + 1));
+}
+
+// True when Priority is selected but some patient has no severity yet.
+function needSeverity() {
+    return schedulerSelect.value === "Priority" && patients.some(p => p.priority == null);
+}
+
+// Draw the patient table rows from the patients list.
+function buildTable() {
+    const sevInput = i => `<input class="sev" type="number" min="1" max="5" data-i="${i}" style="width:60px">`;
+
+    document.querySelector(".records tbody").innerHTML = patients.map((p, i) => `
+        <tr>
+            <td style="padding-left:${14 + (p.parent ? 22 : 0)}px"><b>${nameOf(i)}</b></td>
+            <td></td>
+            <td>${p.priority ?? (schedulerSelect.value === "Priority" ? sevInput(i) : "–")}</td>
+            <td>${p.arrival}</td>
+            <td>${p.burst}</td>
+            <td>${p.burst}</td>
+            <td>–</td> <!-- Completion -->
+            <td>–</td> <!-- Waiting -->
+            <td>–</td> <!-- Turnaround -->
+            <td>–</td> <!-- Response -->
+            <td>–</td> <!-- Registers -->
+            <td>${p.parent ? nameOf(p.parent - 1) : "–"}</td>
+        </tr>`).join("");
+
+    tableRows = document.querySelectorAll(".records tbody tr");
+}
+
+// Read process details from the patients list (was: from the table).
+function readProcessesFromTable() {
+    processes = patients.map((p, index) => ({
+        id: index,
+        pid: `P${index + 1}`,
+        name: p.name,
+        priority: p.priority ?? 99,   // missing severity goes last
+        arrival: p.arrival,
+        burst: p.burst
+    }));
 }
 
 // Add one segment to the Gantt chart.
@@ -242,7 +303,7 @@ function renderPage() {
 
     clock.textContent = `Time: ${currentTime}`;
 
-    if (runningSegment) {
+    if (runningSegment && currentTime > 0) {
         cpuStatus.innerHTML =
             `<span class="story">${runningSegment.pid} in treatment</span>` +
             `<span class="os">${runningSegment.pid} running</span>`;
@@ -255,7 +316,7 @@ function renderPage() {
     const waitingProcesses = processes.filter(process => {
         const isArrived = process.arrival <= currentTime;
         const isFinished = completionTimes[process.id] <= currentTime;
-        const isRunning = runningSegment?.pid === process.pid;
+        const isRunning = currentTime > 0 && runningSegment?.pid === process.pid;
 
         return isArrived && !isFinished && !isRunning;
     });
@@ -280,7 +341,7 @@ function renderPage() {
             state = "READY";
         }
 
-        if (runningSegment?.pid === process.pid) {
+        if (currentTime > 0 && runningSegment?.pid === process.pid) {
             state = "RUNNING";
         }
 
@@ -316,50 +377,72 @@ function renderPage() {
         }
 
         cells[1].innerHTML =
-            `<span class="pill">` +
-            `<span class="story">${state}</span>` +
-            `<span class="os">${state}</span>` +
-            `</span>`;
+        `<span class="pill s-${state === "DONE" ? "terminated" : state.toLowerCase()}">` +
+        `<span class="story">${storyWords[state]}</span>` +
+        `<span class="os">${state}</span>` +
+        `</span>`;
 
+        // Remaining treatment time
         cells[5].textContent = remaining;
-        cells[6].textContent = completion !== undefined && completion <= currentTime
-            ? waiting
-            : "–";
-        cells[7].textContent = completion !== undefined && completion <= currentTime
-            ? turnaround
-            : "–";
-        cells[8].textContent = hasStarted ? response : "–";
+
+        // Completion time
+        cells[6].textContent =
+            completion !== undefined && completion <= currentTime
+                ? completion
+                : "–";
+
+        // Waiting time
+        cells[7].textContent =
+            completion !== undefined && completion <= currentTime
+                ? waiting
+                : "–";
+
+        // Turnaround time
+        cells[8].textContent =
+            completion !== undefined && completion <= currentTime
+                ? turnaround
+                : "–";
+
+        // Response time
+        cells[9].textContent = hasStarted ? response : "–";
+
+        // Simulated registers: they live in the process, so they are "saved" while it waits.
+        cells[10].textContent = `PC=${timeUsed} SP=100 AX=${timeUsed}`;
     });
 
-    // Draw the part of the Gantt chart that has already happened.
+    // Draw the complete planned Gantt chart. Completed, current, and upcoming
+    // segments remain visible so the chart is not blank before the first step.
     timeline.innerHTML = "";
+    if (schedule.length === 0) {
+        timeline.textContent = "No processes to schedule.";
+    } else {
+        schedule.forEach((segment, index) => {
+            const block = document.createElement("div");
+            const isIdle = segment.pid === "IDLE";
+            const isComplete = segment.end <= currentTime;
+            const isCurrent = currentTime > 0 && segment.start <= currentTime && currentTime < segment.end;
 
-    schedule.forEach(segment => {
-        if (segment.start >= currentTime) {
-            return;
-        }
+            block.className = "gantt-block" +
+                (isIdle ? " idle" : "") +
+                (isComplete ? " completed" : "") +
+                (isCurrent ? " current" : "") +
+                (!isComplete && !isCurrent ? " upcoming" : "");
+            block.style.flex = `${Math.max(1, segment.end - segment.start)} 0 0`;
+            block.style.minWidth = "90px";
+            block.textContent = `${segment.pid} (${segment.start}-${segment.end})`;
+            block.title = `${segment.pid}: time ${segment.start} to ${segment.end}`;
 
-        const visibleEnd = Math.min(segment.end, currentTime);
-        const duration = visibleEnd - segment.start;
+            const previousProcess = schedule
+                .slice(0, index)
+                .filter(item => item.pid !== "IDLE")
+                .at(-1);
+            if (!isIdle && previousProcess && previousProcess.pid !== segment.pid) {
+                block.classList.add("sw");
+            }
 
-        if (duration <= 0) {
-            return;
-        }
-
-        const block = document.createElement("div");
-        block.textContent = `${segment.pid} (${segment.start}-${visibleEnd})`;
-        block.style.flex = `${duration} 1 0`;
-        block.style.minWidth = "70px";
-        block.style.padding = "10px";
-        block.style.margin = "2px";
-        block.style.borderRadius = "8px";
-        block.style.textAlign = "center";
-        block.style.fontWeight = "700";
-        block.style.background = segment.pid === "IDLE" ? "#e5e7eb" : "#eeeffd";
-        block.style.color = "#122056";
-
-        timeline.appendChild(block);
-    });
+            timeline.appendChild(block);
+        });
+    }
 
     // Calculate metrics after every process has finished.
     const allFinished = processes.every(process =>
@@ -410,17 +493,63 @@ function renderPage() {
     });
 
     metricNumbers[3].textContent = contextSwitches;
+
+    // Time Machine slider, messages, and the log.
+    slider.max = getFinalTime();
+    slider.value = currentTime;
+    startButton.disabled = stepButton.disabled = needSeverity();
+    note.textContent = needSeverity()
+        ? "Priority needs a severity (1-5) for every patient. Fill the empty boxes in the table."
+        : currentTime < maxTime
+            ? `Viewing the past (time ${currentTime}). Press Start or Step to continue from here.`
+            : "";
+    drawLog();
 }
 
+// Save one log line, then redraw the log.
 function addLog(message) {
-    const line = document.createElement("div");
-    line.textContent = `[Time ${currentTime}] ${message}`;
-    logBox.appendChild(line);
+    logs.push({ t: currentTime, text: message });
+    drawLog();
+}
+
+// Show only the log lines that happened up to the current time.
+function drawLog() {
+    logBox.innerHTML = logs
+        .filter(line => line.t <= currentTime)
+        .map(line => `<div>[Time ${line.t}] ${line.text}</div>`)
+        .join("");
     logBox.scrollTop = logBox.scrollHeight;
 }
 
+// The time when the last process finishes.
+function getFinalTime() {
+    return Math.max(...schedule.map(segment => segment.end), 0);
+}
+
+// When a new process takes the CPU, log it. A different process than before = context switch.
+function logDispatch() {
+    const segment = schedule.find(s => s.start === currentTime - 1 && s.pid !== "IDLE");
+    if (!segment) return;
+
+    const before = schedule.filter(s => s.start < segment.start && s.pid !== "IDLE");
+    const previous = before[before.length - 1];
+
+    if (previous && previous.pid !== segment.pid) {
+        const saved = schedule
+            .filter(s => s.pid === previous.pid && s.start < segment.start)
+            .reduce((sum, s) => sum + s.end - s.start, 0);
+
+        logs.push({ t: segment.start, text: two(
+            `Doctor switches: ${previous.pid} paused, ${segment.pid} called in`,
+            `Context switch: saved ${previous.pid} (PC=${saved}), loaded ${segment.pid}`) });
+    } else {
+        logs.push({ t: segment.start, text: two(
+            `${segment.pid} enters the treatment room`, `Dispatch ${segment.pid} to CPU`) });
+    }
+}
+
 function stepSimulation() {
-    const finalTime = Math.max(...schedule.map(segment => segment.end), 0);
+    const finalTime = getFinalTime();
 
     if (currentTime >= finalTime) {
         pauseSimulation();
@@ -428,11 +557,18 @@ function stepSimulation() {
     }
 
     currentTime++;
+
+    const isNewTime = currentTime > maxTime;   // false when replaying the past
+    if (isNewTime) {
+        maxTime = currentTime;
+        logDispatch();
+    }
+
     renderPage();
 
     if (currentTime >= finalTime) {
         pauseSimulation();
-        addLog("Simulation finished.");
+        if (isNewTime) addLog("Simulation finished.");
     }
 }
 
@@ -460,8 +596,10 @@ function pauseSimulation() {
 function resetSimulation() {
     pauseSimulation();
     currentTime = 0;
-    logBox.innerHTML = "";
+    logs = [];
+    maxTime = 0;
 
+    buildTable();
     readProcessesFromTable();
     buildSchedule();
     renderPage();
@@ -479,7 +617,80 @@ resetButton.addEventListener("click", resetSimulation);
 schedulerSelect.addEventListener("change", resetSimulation);
 quantumInput.addEventListener("change", resetSimulation);
 
+// Time Machine, Add Patient, severity input
+
+// Slider: jump to any earlier time. The schedule is already built, so we only move the clock.
+slider.addEventListener("input", () => {
+    pauseSimulation();
+    currentTime = Number(slider.value);
+    renderPage();
+});
+
+// Back button: go one time unit earlier.
+backButton.addEventListener("click", () => {
+    pauseSimulation();
+    currentTime = Math.max(0, currentTime - 1);
+    renderPage();
+});
+
+// Check the Add Patient form. Returns an error message, or "" when the patient was added.
+function addPatient() {
+    const name = document.querySelector("#fName").value.trim() ||
+        `Patient ${String.fromCharCode(65 + patients.length)}`;
+    const arrival = Number(document.querySelector("#fArr").value);
+    const burst = Number(document.querySelector("#fBursts").value);
+    const severity = document.querySelector("#fSev").value.trim();
+    const parent = document.querySelector("#fParent").value.trim();
+
+    if (!Number.isInteger(arrival) || arrival < 0) return "Arrival must be a whole number of 0 or more.";
+    if (!Number.isInteger(burst) || burst < 1) return "Treatment time must be a whole number of 1 or more.";
+    if (severity && (!Number.isInteger(Number(severity)) || Number(severity) < 1 || Number(severity) > 5)) {
+        return "Severity must be a whole number from 1 to 5.";
+    }
+    if (schedulerSelect.value === "Priority" && !severity) {
+        return "Severity 1-5 is required for Priority.";
+    }
+    if (parent && !(Number(parent) >= 1 && Number(parent) <= patients.length)) {
+        return "Parent must be an existing patient number.";
+    }
+
+    patients.push({
+        name: name, arrival: arrival, burst: burst,
+        priority: severity ? Number(severity) : null,
+        parent: parent ? Number(parent) : null
+    });
+    return "";
+}
+
+addButton.addEventListener("click", () => {
+    document.querySelector("#fErr").textContent = "";
+    document.querySelector("#dlg").showModal();
+});
+
+document.querySelector("#fCancel").addEventListener("click", () => {
+    document.querySelector("#dlg").close();
+});
+
+document.querySelector("#fOk").addEventListener("click", () => {
+    const error = addPatient();
+    document.querySelector("#fErr").textContent = error;
+
+    if (!error) {
+        document.querySelector("#dlg").close();
+        resetSimulation();
+    }
+});
+
+// Typing a missing severity inside the table.
+document.querySelector(".records tbody").addEventListener("change", event => {
+    if (event.target.classList.contains("sev")) {
+        patients[Number(event.target.dataset.i)].priority = Number(event.target.value);
+        resetSimulation();
+    }
+});
+
 // Set up the simulator when the page loads.
+buildTable();
 readProcessesFromTable();
 buildSchedule();
 renderPage();

@@ -1,34 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Threads | MediQueue</title>
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Threads & CPU / I/O | MediQueue</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/threads.css">
+        <script src="js/threads.js" defer></script>
+    </head>
 
-    <div class="utility-bar">
-        <div class="wrap utility-inner">
-            <span>
-                <span class="story">Open 24/7 · Emergency Care Available</span>
-                <span class="os">Kernel Mode: Simulation Running</span>
-            </span>
-            <div class="topbar-right">
-                <span class="switch-label">Story View</span>
-                <label class="switch">
-                    <input type="checkbox" id="viewSwitch">
-                    <span class="slider"></span>
-                </label>
-                <span class="switch-label">OS View</span>
+    <body>
+        <div class="utility-bar">
+            <div class="wrap utility-inner">
+                <span>
+                    <span class="story">Open 24/7 · Emergency Care Available</span>
+                    <span class="os">Kernel Mode: Simulation Running</span>
+                </span>
+                <div class="topbar-right">
+                    <span class="switch-label">Story View</span>
+                    <label class="switch">
+                        <input type="checkbox" id="viewSwitch">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="switch-label">OS View</span>
+                </div>
             </div>
         </div>
-    </div>
-
+    
     <header class="site-header">
         <div class="wrap header-inner">
             <div class="logo">
-                <span class="logo-cross"></span>
+                <img class="logo-img" src="images/Medi-Logo.png" alt="MediQueue logo">
                 <span class="logo-text">MediQueue</span>
             </div>
             <nav class="main-nav">
@@ -44,28 +46,215 @@
     <main>
         <section class="page-hero">
             <div class="wrap">
-                <h1><span class="story">Medical Tasks</span><span class="os">Threads</span></h1>
+                <h1><span class="story">Medical Tasks & Treatment Flow</span><span class="os">Threads, TCBs & CPU / I/O Scheduling</span></h1>
                 <p>
-                    <span class="story">Divide each patient case into smaller tasks so different parts of the care can progress together.</span>
-                    <span class="os">A thread is a lightweight path of execution inside a process, used to perform multiple tasks concurrently while sharing process resources.</span>
+                    <span class="story">A patient may need several tasks. Some need doctor time, while others wait for laboratory or equipment results.</span>
+                    <span class="os">Processes alternate between CPU bursts and I/O bursts. Threads within a process share process resources but retain private execution state.</span>
                 </p>
             </div>
         </section>
 
+        <!-- SIMULATION: CPU AND I/O -->
         <section class="section">
             <div class="wrap">
-                <div class="info-grid">
-                    <div class="info-card">
-                        <span class="info-name">Admissions</span>
-                        <span class="info-value">32 <span class="story">tasks</span><span class="os">threads</span></span>
+                <div class="section-head">
+                    <h2><span class="story">Treatment Simulation</span><span class="os">CPU and I/O Burst Scheduler</span></h2>
+                    <p>
+                        <span class="story">Example: Patient A and Patient B each see the doctor, wait for laboratory results, then return to the waiting room for their next turn.</span>
+                        <span class="os">Example workload: P1 and P2 each perform CPU work, wait for I/O, then return to the READY queue for their next CPU burst.</span>
+                    </p>
+                </div>
+
+                <div class="sim-panel">
+                    <div class="sim-controls">
+                        <label>
+                            <span class="field-name"><span class="story">Treatment Method</span><span class="os">Scheduling Algorithm</span></span>
+                            <select id="algorithm">
+                                <option>FCFS</option>
+                                <option>SJF</option>
+                                <option>Priority</option>
+                                <option>Round Robin</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span class="field-name"><span class="story">Consultation Slot</span><span class="os">Time Quantum</span></span>
+                            <input id="quantum" type="number" min="1" value="2">
+                        </label>
+                        <button class="btn primary" id="startBtn"><span class="story">Start Treatment</span><span class="os">Start Simulation</span></button>
+                        <button class="btn" id="stepBtn"><span class="story">Next Step</span><span class="os">Step</span></button>
+                        <button class="btn" id="resetBtn"><span class="story">Restart</span><span class="os">Reset</span></button>
+                        <span class="sim-clock" id="clock"><span class="story">Time: 0</span><span class="os">t = 0</span></span>
                     </div>
-                    <div class="info-card">
-                        <span class="info-name">Lab Results</span>
-                        <span class="info-value">18 <span class="story">tasks</span><span class="os">threads</span></span>
+
+                    <div class="status-grid">
+                        <div class="status-card">
+                            <span class="status-label"><span class="story">Doctor / Treatment Room</span><span class="os">CPU</span></span>
+                            <strong id="cpuNow"><span class="story">Doctor free</span><span class="os">CPU idle</span></strong>
+                        </div>
+                        <div class="status-card">
+                            <span class="status-label"><span class="story">Laboratory / Medical Equipment</span><span class="os">I/O Device</span></span>
+                            <strong id="ioNow"><span class="story">Laboratory free</span><span class="os">I/O idle</span></strong>
+                        </div>
+                        <div class="status-card">
+                            <span class="status-label"><span class="story">Waiting Patients</span><span class="os">READY Queue</span></span>
+                            <strong id="readyNow"><span class="story">Patient A, Patient B</span><span class="os">P1, P2</span></strong>
+                        </div>
+                        <div class="status-card">
+                            <span class="status-label"><span class="story">Patients Waiting for Results</span><span class="os">BLOCKED Queue</span></span>
+                            <strong id="blockedNow">—</strong>
+                        </div>
                     </div>
-                    <div class="info-card">
-                        <span class="info-name">Notifications</span>
-                        <span class="info-value">36 <span class="story">tasks</span><span class="os">threads</span></span>
+
+                    <div class="section-head compact">
+                        <h3><span class="story">Doctor's Treatment Schedule</span><span class="os">CPU Gantt Timeline</span></h3>
+                        <p>
+                            <span class="story">Shows which patient is currently receiving the doctor's attention at each time unit.</span>
+                            <span class="os">Each block represents one unit of CPU execution. I/O activity is displayed separately.</span>
+                        </p>
+                    </div>
+
+                    <div class="lane-title"><span class="story">Doctor / Treatment Room</span><span class="os">CPU</span></div>
+                    <div id="cpuTimeline" class="burst-lane"></div>
+
+                    <div class="lane-title"><span class="story">Laboratory / Medical Equipment</span><span class="os">I/O Device</span></div>
+                    <div id="ioTimeline" class="burst-lane"></div>
+
+                    <div class="state-explainer">
+                        <span><b class="state-dot ready"></b>
+                            <span class="story">WAITING – waiting for treatment</span>
+                            <span class="os">READY – waiting for CPU</span></span>
+                        <span><b class="state-dot running"></b>
+                            <span class="story">IN TREATMENT – being attended by the doctor</span>
+                            <span class="os">RUNNING – currently using the CPU</span></span>
+                        <span><b class="state-dot blocked"></b>
+                            <span class="story">WAITING FOR RESULTS – undergoing an I/O operation</span>
+                            <span class="os">BLOCKED – waiting for I/O completion</span></span>
+                        <span><b class="state-dot terminated"></b>
+                            <span class="story">DISCHARGED – treatment completed</span>
+                            <span class="os">TERMINATED – process finished</span></span>
+                    </div>
+
+                    <p class="sim-note" id="simNote">
+                        <span class="story">Press Start or Step to begin. When a doctor's turn ends, the patient goes to the laboratory and waits for results.</span>
+                        <span class="os">Press Start or Step to begin. When a CPU burst ends, the process enters BLOCKED while its I/O burst is serviced.</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- THREAD RECORDS / TCB TABLE -->
+        <section class="section alt">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2><span class="story">Medical Task Records</span><span class="os">Thread Control Blocks (TCB)</span></h2>
+                    <p>
+                        <span class="story">Each task belongs to a patient case. Patient A has several tasks: Task 1, 2, and 3.</span>
+                        <span class="os">Each thread belongs to a parent process. P1 demonstrates multiple threads: T1, T2, and T3.</span>
+                    </p>
+                </div>
+
+                <div class="records area-patients">
+                    <div class="table-wrap">
+                        <table class="tcb-table">
+                            <thead>
+                                <tr>
+                                    <th><span class="story">Task ID</span><span class="os">Thread ID</span></th>
+                                    <th><span class="story">Patient Case</span><span class="os">Parent PID</span></th>
+                                    <th><span class="story">Task Status</span><span class="os">Thread State</span></th>
+                                    <th><span class="story">Next Medical Step</span><span class="os">Program Counter</span></th>
+                                    <th><span class="story">Task Memory Position</span><span class="os">Stack Pointer</span></th>
+                                    <th><span class="story">Individual Task Resources</span><span class="os">Private Resources</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tcbBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHARED VS PRIVATE RESOURCES -->
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2><span class="story">Shared Patient Resources</span><span class="os">Process-Level Shared Resources</span></h2>
+                    <p>
+                        <span class="story">Medical tasks under the same patient case can access common patient information and hospital records.</span>
+                        <span class="os">Threads belonging to the same process share its code, memory space, process data, and open files.</span>
+                    </p>
+                </div>
+
+                <div class="resource-grid">
+                    <article class="resource-card">
+                        <span class="resource-icon">⌘</span>
+                        <h3><span class="story">Medical Procedures</span><span class="os">Process Code</span></h3>
+                        <p>
+                            <span class="story">Common treatment instructions and procedures that can be used by every task under the patient case.</span>
+                            <span class="os">Shared instructions and executable code accessible by every thread in the process.</span>
+                        </p>
+                        <small><span class="story">Used by: Patient A → Task 1, 2, 3</span><span class="os">Shared by: P1 → T1, T2, T3</span></small>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-icon">▦</span>
+                        <h3><span class="story">Shared Medical Workspace</span><span class="os">Shared Memory</span></h3>
+                        <p>
+                            <span class="story">A common workspace where different medical tasks can access and update shared information.</span>
+                            <span class="os">A shared memory space that allows all threads in the same process to access common information.</span>
+                        </p>
+                        <small><span class="story">Used by: Patient A → Task 1, 2, 3</span><span class="os">Shared by: P1 → T1, T2, T3</span></small>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-icon">▤</span>
+                        <h3><span class="story">Patient Medical Records</span><span class="os">Process Data</span></h3>
+                        <p>
+                            <span class="story">Patient information and medical records that are available to all tasks under the same case.</span>
+                            <span class="os">Common data belonging to the process that can be accessed by its threads.</span>
+                        </p>
+                        <small><span class="story">Used by: Patient A → Task 1, 2, 3</span><span class="os">Shared by: P1 → T1, T2, T3</span></small>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-icon">▣</span>
+                        <h3><span class="story">Hospital Documents</span><span class="os">Open Files</span></h3>
+                        <p>
+                            <span class="story">Shared medical documents, laboratory reports, and patient files available to the patient's tasks.</span>
+                            <span class="os">Open files and file descriptors that can be accessed by threads within the same process.</span>
+                        </p>
+                        <small><span class="story">Used by: Patient A → Task 1, 2, 3</span><span class="os">Shared by: P1 → T1, T2, T3</span></small>
+                    </article>
+                </div>
+
+                <div class="section-head compact">
+                    <h3><span class="story">Individual Medical Task Resources</span><span class="os">Private Thread Resources</span></h3>
+                    <p>
+                        <span class="story">Each medical task maintains its own working information while performing its assigned responsibility.</span>
+                        <span class="os">Every thread maintains private execution resources that are separate from other threads in the same process.</span>
+                    </p>
+                </div>
+
+                <div class="private-grid">
+                    <div>
+                        <b><span class="story">Working Values</span><span class="os">Registers</span></b>
+                        <span>
+                            <span class="story">Each task keeps its own temporary working values while performing its assigned medical procedure.</span>
+                            <span class="os">Each thread has its own saved register values used during execution.</span>
+                        </span>
+                    </div>
+                    <div>
+                        <b><span class="story">Next Task Instruction</span><span class="os">Program Counter (PC)</span></b>
+                        <span>
+                            <span class="story">Keeps track of the next instruction or step that an individual medical task needs to perform.</span>
+                            <span class="os">Tracks the address of the next instruction that the thread will execute.</span>
+                        </span>
+                    </div>
+                    <div>
+                        <b><span class="story">Task Working Space</span><span class="os">Stack</span></b>
+                        <span>
+                            <span class="story">Stores temporary information and steps needed by an individual task while it is running.</span>
+                            <span class="os">Stores the thread's function calls, local variables, and temporary data.</span>
+                        </span>
                     </div>
                 </div>
             </div>
@@ -75,7 +264,10 @@
     <footer class="site-footer">
         <div class="wrap">
             <span>MediQueue · ITEC 55 Story Kernel Project</span>
-            <span><span class="story">Hospital Scenario</span><span class="os">OS Simulation</span></span>
+            <span>
+                <span class="story">Hospital Scenario</span>
+                <span class="os">OS Simulation</span>
+            </span>
         </div>
     </footer>
 

@@ -3,13 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="css/style.css">
     <title>Overview | MediQueue</title>
-    <script src="script.js" defer></script>
+    <script src="js/script.js" defer></script>
 </head>
 <body>
-
     <!-- 1. TOP BAR: it holds the switch button between Story and OS views -->
     <div class="utility-bar">
         <div class="wrap utility-inner">
@@ -34,7 +32,7 @@
     <header class="site-header">
         <div class="wrap header-inner">
             <div class="logo">
-                <span class="logo-cross"></span>
+                <img class="logo-img" src="images/Medi-Logo.png" alt="MediQueue logo">
                 <span class="logo-text">MediQueue</span>
             </div>
 
@@ -47,7 +45,7 @@
                     <span class="story">Medical Tasks</span><span class="os">Threads</span>
                 </a>
                 <a href="Scheduler.html">
-                    <span class="story">Priority Care Director</span><span class="os">Scheduler</span>
+                    <span class="story">Priority Care Method</span><span class="os">Scheduler</span>
                 </a>
                 <a href="KernelLogs.html">
                     <span class="story">Hospital Logs</span><span class="os">Kernel Logs</span>
@@ -55,13 +53,11 @@
             </nav>
         </div>
     </header>
-
     <main>
 
         <!-- 3. Main Headline: It contains the controls for the Scheduling Methods -->
         <section class="hero">
             <div class="wrap hero-inner">
-
                 <div class="hero-text">
                     <p class="eyebrow">
                         <span class="story">Patient Care Center</span>
@@ -83,7 +79,6 @@
                         <span class="story">Front Desk</span>
                         <span class="os">Control Panel</span>
                     </h2>
-
                     <div class="desk-fields">
                         <label>
                             <span class="field-name">
@@ -103,17 +98,22 @@
                             <input type="number" value="2" min="1"> 
                         </label>
                     </div>
-
                     <div class="desk-buttons">
                         <button class="btn primary">Start</button>
                         <button class="btn">Pause</button>
                         <button class="btn">Step</button>
                         <button class="btn">Reset</button>
                     </div>
-
+                    <div class="desk-extra">
+                        <button class="btn" id="addBtn">
+                            <span class="story">+ Add patient</span><span class="os">+ Add process</span>
+                        </button>
+                        <button class="btn" id="backBtn">◀ Back</button>
+                    </div>
+                    <input type="range" id="tm" min="0" max="0" value="0">
+                    <p id="note"></p>
                     <p class="clock">Time: 0</p>
                 </div>
-
             </div>
         </section>
 
@@ -130,9 +130,7 @@
                         <span class="os">What the CPU is running, what is queued, and how the system performs.</span>
                     </p>
                 </div>
-
                 <div class="floor">
-
                     <!-- NOW SERVING (CPU) -->
                     <div class="now-serving area-cpu">
                         <p class="board-label">
@@ -166,7 +164,6 @@
                             <div class="stat"><span class="big-number">0</span>Context switches</div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
@@ -213,9 +210,12 @@
                                     <th><span class="story">Arrived</span><span class="os">Arrival</span></th>
                                     <th><span class="story">Treatment Time</span><span class="os">Burst</span></th>
                                     <th><span class="story">Time Left</span><span class="os">Remaining</span></th>
+                                    <th><span class="story">Discharged At</span><span class="os">Completion</span></th>
                                     <th><span class="story">Waited</span><span class="os">Waiting</span></th>
                                     <th><span class="story">Total Stay</span><span class="os">Turnaround</span></th>
                                     <th><span class="story">First Seen</span><span class="os">Response</span></th>
+                                    <th><span class="story">Registers</span><span class="os">Registers</span></th>
+                                    <th><span class="story">Parent Case</span><span class="os">Parent</span></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -254,7 +254,6 @@
                 </div>
             </div>
         </section>
-
     </main>
 
     <!-- 8. FOOTER -->
@@ -267,6 +266,53 @@
             </span>
         </div>
     </footer>
-
+    
+    <!-- 9. DIALOGUE: that shows in the screen when you want to add a Patient-->
+    <dialog id="dlg">
+        <h3 class="dlg-title">Add patient</h3>
+        <span class="story">
+            <div class="dlg-fields">
+                <label class="full">Name
+                    <input id="fName" placeholder="Patient C-Z">
+                </label>
+                <label>Arrived
+                    <input id="fArr" type="number" value="0" min="0">
+                </label>
+                <label>Treatment time
+                    <input id="fBursts" type="number" value="3" min="1">
+                </label>
+                <label>Severity (1 to 5)
+                    <input id="fSev" type="number" min="1" max="5" placeholder="Priority only">
+                </label>
+                <label>Parent patient #
+                    <input id="fParent" type="number" min="1" placeholder="Optional">
+                </label>
+            </div>
+        </span>
+        <span class="os">
+            <div class="dlg-fields">
+                <label class="full">Process
+                    <input id="fName" placeholder="P1-P99">
+                </label>
+                <label>Arrival
+                    <input id="fArr" type="number" value="0" min="0">
+                </label>
+                <label>Burst time
+                    <input id="fBursts" type="number" value="3" min="1">
+                </label>
+                <label>Priority (1 to 9)
+                    <input id="fSev" type="number" min="1" max="9" placeholder="Priority only">
+                </label>
+                <label>Parent#
+                    <input id="fParent" type="number" min="1" placeholder="Optional">
+                </label>
+            </div>
+        </span>
+        <p id="fErr" class="dlg-error"></p>
+        <div class="dlg-buttons">
+            <button type="button" id="fCancel" class="btn">Cancel</button>
+            <button type="button" id="fOk" class="btn primary">Add</button>
+        </div>
+    </dialog>
 </body>
 </html>

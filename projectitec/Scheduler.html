@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <title>Scheduler | MediQueue</title>
 </head>
 <body>
@@ -28,14 +28,14 @@
     <header class="site-header">
         <div class="wrap header-inner">
             <div class="logo">
-                <span class="logo-cross"></span>
+                <img class="logo-img" src="images/Medi-Logo.png" alt="MediQueue logo">
                 <span class="logo-text">MediQueue</span>
             </div>
             <nav class="main-nav">
                 <a href="index.html">Overview</a>
                 <a href="Processes.html"><span class="story">Patient Cases</span><span class="os">Processes</span></a>
                 <a href="Threads.html"><span class="story">Medical Tasks</span><span class="os">Threads</span></a>
-                <a class="active" href="Scheduler.html"><span class="story">Priority Care Director</span><span class="os">Scheduler</span></a>
+                <a class="active" href="Scheduler.html"><span class="story">Priority Care Method</span><span class="os">Scheduler</span></a>
                 <a href="KernelLogs.html"><span class="story">Hospital Logs</span><span class="os">Kernel Logs</span></a>
             </nav>
         </div>
@@ -44,7 +44,7 @@
     <main>
         <section class="page-hero">
             <div class="wrap">
-                <h1><span class="story">Priority Care Director</span><span class="os">Scheduler</span></h1>
+                <h1><span class="story">Priority Care Method</span><span class="os">Scheduler</span></h1>
                 <p>
                     <span class="story">Organize patient care by choosing which case receives attention next, helping the hospital use its staff fairly and efficiently.</span>
                     <span class="os">The scheduler selects the next ready process and assigns CPU time, helping the system balance responsiveness, fairness, and throughput.</span>
@@ -56,16 +56,29 @@
             <div class="wrap">
                 <div class="info-grid">
                     <div class="info-card">
-                        <span class="info-name">Emergency Queue</span>
-                        <span class="info-value"><span class="story">Severity</span><span class="os">Priority</span> 1</span>
+                        <span class="info-name">First Come, First Served (FCFS)</span>
+                        <span class="info-value">
+                            <span class="story">Patients are attended to in the order they arrive at the hospital. Those who arrive first are placed at the front of the waiting line and receive treatment first.</span>
+                            <span class="os">Processes are executed in the exact order they arrive in the ready queue. The first process to enter the queue gets CPU access first.</span>
                     </div>
                     <div class="info-card">
-                        <span class="info-name">Appointments</span>
-                        <span class="info-value"><span class="story">Severity</span><span class="os">Priority</span> 2</span>
+                        <span class="info-name">Shortest Job First (SJF)</span>
+                        <span class="info-value">
+                            <span class="story">Patients who require shorter treatment times are attended to first. This allows the hospital to complete shorter procedures before moving on to longer treatments.</span>
+                            <span class="os">The process with the shortest CPU burst time is selected first. This helps reduce the average waiting time of processes in the queue.</span>
                     </div>
                     <div class="info-card">
-                        <span class="info-name">Reporting</span>
-                        <span class="info-value"><span class="story">Severity</span><span class="os">Priority</span> 3</span>
+                        <span class="info-name">Round Robin</span>
+                        <span class="info-value">
+                            <span class="story">Each patient receives a limited amount of time in the treatment room. If treatment is not completed within that period, the patient waits for another turn while the next patient is attended to.</span>
+                            <span class="os">Each process receives a fixed amount of CPU time called a time quantum. If it is not finished, it returns to the ready queue to wait for its next turn.</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-name">Priority Scheduling</span>
+                        <span class="info-value">
+                            <span class="story">Patients are attended to based on the urgency of their medical condition. Those with more critical conditions receive priority over patients with less urgent medical needs.</span>
+                            <span class="os">Processes are selected based on their assigned priority levels. Higher-priority processes are executed before lower-priority ones.</span>
+                        </span>
                     </div>
                 </div>
             </div>
