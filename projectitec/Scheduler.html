@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/benchmark.js" defer></script>
     <title>Scheduler | MediQueue</title>
 </head>
 <body>
@@ -85,6 +86,93 @@
         </section>
     </main>
 
+    <section class="section alt">
+    <div class="wrap">
+        <div class="section-head">
+            <h2><span class="story">Treatment Method Trials</span><span class="os">Experimental Benchmark Results</span></h2>
+            <p>
+                <span class="story">Five patients are tested under every method on three kinds of days. The best result in each day is highlighted.</span>
+                <span class="os">Five processes run under every algorithm on three workload types. The best result per workload is highlighted. Round Robin uses a quantum of 2.</span>
+            </p>
+        </div>
+        <button class="btn primary" id="runBench"><span class="story">Run trials again</span><span class="os">Run benchmark</span></button>
+        <label>
+            <span class="field-name"><span class="story">Type of day</span><span class="os">Workload</span></span>
+            <select id="workloadFilter">
+                <option value="all">All three</option>
+                <option value="0">CPU-heavy</option>
+                <option value="1">I/O-heavy</option>
+                <option value="2">Balanced</option>
+            </select>
+        </label>
+            <div class="records" style="margin-top:16px">
+                <div class="table-wrap">
+                    <table class="bench-table">
+                        <thead><tr>
+                            <th><span class="story">Type of day</span><span class="os">Workload</span></th>
+                            <th><span class="story">Method</span><span class="os">Algorithm</span></th>
+                            <th><span class="story">Avg waited</span><span class="os">Avg waiting</span></th>
+                            <th><span class="story">Avg total stay</span><span class="os">Avg turnaround</span></th>
+                            <th><span class="story">Avg first seen</span><span class="os">Avg response</span></th>
+                            <th><span class="story">Doctor switches</span><span class="os">Context switches</span></th>
+                            <th><span class="story">Doctor busy</span><span class="os">CPU utilization</span></th>
+                            <th><span class="story">Day ends at</span><span class="os">Finish time</span></th>
+                        </tr></thead>
+                        <tbody id="benchBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2><span class="story">Inspect One Trial</span><span class="os">View a Single Benchmark Run</span></h2>
+            <p>
+                <span class="story">Pick a type of day and a method to see the patients, the doctor's and laboratory's schedule, and the results.</span>
+                <span class="os">Pick a workload and an algorithm to see the input data, the CPU and I/O Gantt chart, and the final metrics.</span>
+            </p>
+        </div>
+
+        <div class="sim-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px">
+            <label>
+                <span class="field-name"><span class="story">Type of day</span><span class="os">Workload</span></span>
+                <select id="viewWorkload"></select>
+            </label>
+            <label>
+                <span class="field-name"><span class="story">Method</span><span class="os">Algorithm</span></span>
+                <select id="viewAlgo"></select>
+            </label>
+            <button class="btn primary" id="nextRunBtn" style="padding:9px 16px"><span class="story">Next trial ▶</span><span class="os">Next run ▶</span></button>
+        </div>
+
+        <p id="runTitle" class="run-title"></p>
+
+        <h3 class="panel-title"><span class="story">Patients in this trial</span><span class="os">Input dataset</span></h3>
+        <div class="records" style="margin-bottom:20px">
+            <div class="table-wrap">
+                <table class="bench-table">
+                    <thead><tr>
+                        <th><span class="story">Patient</span><span class="os">Process</span></th>
+                        <th><span class="story">Arrived</span><span class="os">Arrival</span></th>
+                        <th><span class="story">Doctor and laboratory steps</span><span class="os">CPU and I/O bursts</span></th>
+                        <th><span class="story">Severity</span><span class="os">Priority</span></th>
+                    </tr></thead>
+                    <tbody id="runInput"></tbody>
+                </table>
+            </div>
+        </div>
+
+            <h3 class="panel-title"><span class="story">Doctor's schedule</span><span class="os">CPU Gantt chart</span></h3>
+            <div class="run-lane" id="runCpu"></div>
+            <h3 class="panel-title"><span class="story">Laboratory schedule</span><span class="os">I/O device Gantt chart</span></h3>
+            <div class="run-lane" id="runIo"></div>
+
+            <h3 class="panel-title"><span class="story">Results</span><span class="os">Final metrics</span></h3>
+            <div class="stats run-stats" id="runMetrics"></div>
+        </div>
+    </section>
     <footer class="site-footer">
         <div class="wrap">
             <span>MediQueue · ITEC 55 Story Kernel Project</span>
