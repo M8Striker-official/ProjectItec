@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/style.css">
     <title>Overview | MediQueue</title>
-    <script src="js/script.js" defer></script>
-    <script src="js/benchmark.js" defer></script>
+    <script src="js/script.js?v=3" defer></script>
+    <script src="js/benchmark.js?v=3" defer></script>
 </head>
 <body>
     <!-- 1. TOP BAR: it holds the switch button between Story and OS views -->
@@ -85,12 +85,36 @@
                             <span class="field-name">
                                 <span class="story">Priority Care Method</span><span class="os">Scheduler</span>
                             </span>
-                            <select>
-                                <option>FCFS</option>
-                                <option>SJF</option>
-                                <option>Round Robin</option>
-                                <option>Priority</option>
-                            </select>
+                            <div class="scheduler-dropdown">
+                                <select class="scheduler-native" aria-hidden="true" tabindex="-1">
+                                    <option value="FCFS" data-story="Arrival Order" data-os="First come, first serve"
+                                        data-story-explanation="Patients are attended to in the order they arrive. The first patient to join the waiting room is treated first."
+                                        data-os-explanation="Processes execute in arrival order in the ready queue. The first process to arrive receives the CPU first.">
+                                        Arrival Order
+                                    </option>
+                                    <option value="SJF" data-story="Shortest Treatment First" data-os="Shortest job first"
+                                        data-story-explanation="Patients who need the shortest treatment are attended to first, helping the hospital complete more cases sooner."
+                                        data-os-explanation="The process with the shortest next CPU burst is selected first, reducing average waiting time.">
+                                        Shortest Treatment First
+                                    </option>
+                                    <option value="Round Robin" data-story="Turn-Based Appointments" data-os="Round Robin"
+                                        data-story-explanation="Each patient receives a short turn in the treatment room. If care is not finished, the patient returns to the waiting room."
+                                        data-os-explanation="Each process receives a fixed time quantum, then returns to the ready queue if it is not finished.">
+                                        Turn-Based Appointments
+                                    </option>
+                                    <option value="Priority" data-story="Highest Priority Care" data-os="Priority scheduling"
+                                        data-story-explanation="Patients with more urgent medical conditions are attended to before patients with lower priority conditions."
+                                        data-os-explanation="Processes are selected by assigned priority. A lower numeric priority value represents a higher priority here.">
+                                        Highest Priority Care
+                                    </option>
+                                </select>
+                                <button type="button" class="scheduler-trigger" id="schedulerTrigger" aria-haspopup="listbox" aria-expanded="false">
+                                    <span id="schedulerSelected">Arrival Order</span>
+                                    <span class="scheduler-chevron" aria-hidden="true">⌄</span>
+                                </button>
+                                <div class="scheduler-menu" id="schedulerMenu" role="listbox" aria-label="Scheduling method"></div>
+                                <div class="scheduler-tooltip" id="schedulerTooltip" role="tooltip"></div>
+                            </div>
                         </label>
                         <label>
                             <span class="field-name">
@@ -271,44 +295,28 @@
     <!-- 9. DIALOGUE: that shows in the screen when you want to add a Patient-->
     <dialog id="dlg">
         <h3 class="dlg-title">Add patient</h3>
-        <span class="story">
-            <div class="dlg-fields">
-                <label class="full">Name
-                    <input id="fName" placeholder="Patient C-Z">
-                </label>
-                <label>Arrived
-                    <input id="fArr" type="number" value="0" min="0">
-                </label>
-                <label>Treatment time
-                    <input id="fBursts" type="number" value="3" min="1">
-                </label>
-                <label>Severity (1 to 5)
-                    <input id="fSev" type="number" min="1" max="5" placeholder="Priority only">
-                </label>
-                <label>Parent patient #
-                    <input id="fParent" type="number" min="1" placeholder="Optional">
-                </label>
-            </div>
-        </span>
-        <span class="os">
-            <div class="dlg-fields">
-                <label class="full">Process
-                    <input id="fName" placeholder="P1-P99">
-                </label>
-                <label>Arrival
-                    <input id="fArr" type="number" value="0" min="0">
-                </label>
-                <label>Burst time
-                    <input id="fBursts" type="number" value="3" min="1">
-                </label>
-                <label>Priority (1 to 9)
-                    <input id="fSev" type="number" min="1" max="9" placeholder="Priority only">
-                </label>
-                <label>Parent#
-                    <input id="fParent" type="number" min="1" placeholder="Optional">
-                </label>
-            </div>
-        </span>
+        <div class="dlg-fields">
+            <label class="full">
+                <span class="story">Name</span><span class="os">Process</span>
+                <input id="fName" placeholder="Patient C-Z">
+            </label>
+            <label>
+                <span class="story">Arrived</span><span class="os">Arrival</span>
+                <input id="fArr" type="number" value="0" min="0">
+            </label>
+            <label>
+                <span class="story">Treatment time</span><span class="os">Burst time</span>
+                <input id="fBursts" type="number" value="3" min="1">
+            </label>
+            <label>
+                <span class="story">Severity (1 to 5)</span><span class="os">Priority (1 to 9)</span>
+                <input id="fSev" type="number" min="1" max="9" placeholder="Priority only">
+            </label>
+            <label>
+                <span class="story">Parent patient #</span><span class="os">Parent #</span>
+                <input id="fParent" type="number" min="1" placeholder="Optional">
+            </label>
+        </div>
         <p id="fErr" class="dlg-error"></p>
         <div class="dlg-buttons">
             <button type="button" id="fCancel" class="btn">Cancel</button>

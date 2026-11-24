@@ -5,6 +5,109 @@
 const schedulerSelect = document.querySelector(".desk-fields select");
 const quantumInput = document.querySelector(".desk-fields input");
 const buttons = document.querySelectorAll(".desk-buttons .btn");
+const viewSwitch = document.querySelector("#viewSwitch");
+const schedulerTrigger = document.querySelector("#schedulerTrigger");
+const schedulerSelected = document.querySelector("#schedulerSelected");
+const schedulerMenu = document.querySelector("#schedulerMenu");
+const schedulerTooltip = document.querySelector("#schedulerTooltip");
+
+function updateSchedulerOptionText() {
+    const osView = viewSwitch.checked;
+    schedulerSelect.querySelectorAll("option").forEach(option => {
+        option.textContent = osView ? option.dataset.os : option.dataset.story;
+    });
+    schedulerSelected.textContent = osView
+        ? schedulerSelect.selectedOptions[0].dataset.os
+        : schedulerSelect.selectedOptions[0].dataset.story;
+    const severityInput = document.querySelector("#fSev");
+    const nameInput = document.querySelector("#fName");
+    if (severityInput) {
+        severityInput.placeholder = "Priority only";
+        severityInput.min = "1";
+        severityInput.max = osView ? "9" : "5";
+    }
+    document.querySelectorAll("input.sev").forEach(input => {
+        input.max = osView ? "9" : "5";
+    });
+    if (nameInput) nameInput.placeholder = osView ? "P1-P99" : "Patient C-Z";
+    renderSchedulerMenu();
+}
+
+function hideSchedulerTooltip() {
+    schedulerTooltip.classList.remove("visible");
+}
+
+function showSchedulerTooltip(option, target) {
+    const osView = viewSwitch.checked;
+    schedulerTooltip.textContent = osView
+        ? option.dataset.osExplanation
+        : option.dataset.storyExplanation;
+
+    const rect = target.getBoundingClientRect();
+    const tooltipWidth = 280;
+    let left = rect.left - tooltipWidth - 10;
+    if (left < 12) left = 12;
+    left = Math.max(12, left);
+
+    schedulerTooltip.style.left = `${left}px`;
+    schedulerTooltip.style.top = `${Math.max(12, rect.top + rect.height / 2 - 35)}px`;
+    schedulerTooltip.classList.add("visible");
+}
+
+function renderSchedulerMenu() {
+    const osView = viewSwitch.checked;
+    schedulerMenu.innerHTML = "";
+
+    schedulerSelect.querySelectorAll("option").forEach(option => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "scheduler-option";
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", String(option.value === schedulerSelect.value));
+        item.textContent = osView ? option.dataset.os : option.dataset.story;
+        if (option.value === schedulerSelect.value) item.classList.add("selected");
+
+        item.addEventListener("mouseenter", () => showSchedulerTooltip(option, item));
+        item.addEventListener("mouseleave", hideSchedulerTooltip);
+        item.addEventListener("focus", () => showSchedulerTooltip(option, item));
+        item.addEventListener("blur", hideSchedulerTooltip);
+        item.addEventListener("click", () => {
+            schedulerSelect.value = option.value;
+            updateSchedulerOptionText();
+            schedulerMenu.classList.remove("open");
+            schedulerTrigger.setAttribute("aria-expanded", "false");
+            hideSchedulerTooltip();
+            schedulerSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        schedulerMenu.appendChild(item);
+    });
+}
+
+schedulerTrigger.addEventListener("click", () => {
+    const open = !schedulerMenu.classList.contains("open");
+    schedulerMenu.classList.toggle("open", open);
+    schedulerTrigger.setAttribute("aria-expanded", String(open));
+    if (!open) hideSchedulerTooltip();
+});
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".scheduler-dropdown")) {
+        schedulerMenu.classList.remove("open");
+        schedulerTrigger.setAttribute("aria-expanded", "false");
+        hideSchedulerTooltip();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        schedulerMenu.classList.remove("open");
+        schedulerTrigger.setAttribute("aria-expanded", "false");
+        hideSchedulerTooltip();
+    }
+});
+
+viewSwitch.addEventListener("change", updateSchedulerOptionText);
+updateSchedulerOptionText();
 
 const startButton = buttons[0];
 const pauseButton = buttons[1];
@@ -68,7 +171,8 @@ function needSeverity() {
 
 // Draw the patient table rows from the patients list.
 function buildTable() {
-    const sevInput = i => `<input class="sev" type="number" min="1" max="5" data-i="${i}" style="width:60px">`;
+    const maxPriority = viewSwitch.checked ? 9 : 5;
+    const sevInput = i => `<input class="sev" type="number" min="1" max="${maxPriority}" data-i="${i}" style="width:60px">`;
 
     document.querySelector(".records tbody").innerHTML = patients.map((p, i) => `
         <tr>
@@ -499,7 +603,9 @@ function renderPage() {
     slider.value = currentTime;
     startButton.disabled = stepButton.disabled = needSeverity();
     note.textContent = needSeverity()
-        ? "Priority needs a severity (1-5) for every patient. Fill the empty boxes in the table."
+        ? (viewSwitch.checked
+            ? "Priority scheduling needs a priority (1-9) for every process. Fill the empty boxes in the table."
+            : "Highest Priority Care needs a severity (1-5) for every patient. Fill the empty boxes in the table.")
         : currentTime < maxTime
             ? `Viewing the past (time ${currentTime}). Press Start or Step to continue from here.`
             : "";
@@ -644,11 +750,14 @@ function addPatient() {
 
     if (!Number.isInteger(arrival) || arrival < 0) return "Arrival must be a whole number of 0 or more.";
     if (!Number.isInteger(burst) || burst < 1) return "Treatment time must be a whole number of 1 or more.";
-    if (severity && (!Number.isInteger(Number(severity)) || Number(severity) < 1 || Number(severity) > 5)) {
-        return "Severity must be a whole number from 1 to 5.";
+    const maxSeverity = viewSwitch.checked ? 9 : 5;
+    if (severity && (!Number.isInteger(Number(severity)) || Number(severity) < 1 || Number(severity) > maxSeverity)) {
+        return `Severity must be a whole number from 1 to ${maxSeverity}.`;
     }
     if (schedulerSelect.value === "Priority" && !severity) {
-        return "Severity 1-5 is required for Priority.";
+        return viewSwitch.checked
+            ? "Priority 1-9 is required for Priority scheduling."
+            : "Severity 1-5 is required for Highest Priority Care.";
     }
     if (parent && !(Number(parent) >= 1 && Number(parent) <= patients.length)) {
         return "Parent must be an existing patient number.";
@@ -684,7 +793,14 @@ document.querySelector("#fOk").addEventListener("click", () => {
 // Typing a missing severity inside the table.
 document.querySelector(".records tbody").addEventListener("change", event => {
     if (event.target.classList.contains("sev")) {
-        patients[Number(event.target.dataset.i)].priority = Number(event.target.value);
+        const severity = Number(event.target.value);
+        const maxSeverity = viewSwitch.checked ? 9 : 5;
+        if (!Number.isInteger(severity) || severity < 1 || severity > maxSeverity) {
+            event.target.value = "";
+            patients[Number(event.target.dataset.i)].priority = null;
+        } else {
+            patients[Number(event.target.dataset.i)].priority = severity;
+        }
         resetSimulation();
     }
 });

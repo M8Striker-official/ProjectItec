@@ -107,7 +107,15 @@ function benchmarkRows(label, processes, quantum) {
 
 // Fixed workloads (CPU-heavy, I/O-heavy, balanced) -> table #benchBody
 function runBenchmark() {
-    document.getElementById("benchBody").innerHTML = WORKLOADS
+    const filter = document.getElementById("workloadFilter");
+    const selected = filter ? filter.value : "all";
+    const workloads = selected === "all"
+        ? WORKLOADS
+        : WORKLOADS.map((workload, index) => ({ workload, index }))
+            .filter(item => String(item.index) === selected)
+            .map(item => item.workload);
+
+    document.getElementById("benchBody").innerHTML = workloads
         .map(w => benchmarkRows(bothViews(w.story, w.os), w.processes, QUANTUM))
         .join("");
 }
@@ -199,6 +207,8 @@ if (typeof document !== "undefined") {
 
     if (runBtn) runBtn.addEventListener("click", runBenchmark);
     if (document.getElementById("benchBody")) runBenchmark();
+    const workloadFilter = document.getElementById("workloadFilter");
+    if (workloadFilter) workloadFilter.addEventListener("change", runBenchmark);
     if (compareBtn) compareBtn.addEventListener("click", compareMyPatients);
 
     const viewWorkload = document.getElementById("viewWorkload");
