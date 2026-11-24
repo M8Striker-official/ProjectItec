@@ -178,6 +178,137 @@ body {
   font: inherit;
 }
 
+.scheduler-select {
+  display: none;
+}
+
+.scheduler-picker {
+  position: relative;
+  width: 100%;
+}
+
+.scheduler-trigger {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.scheduler-trigger:hover,
+.scheduler-trigger:focus-visible {
+  border-color: var(--secondary);
+  outline: 2px solid rgba(91, 101, 220, 0.15);
+}
+
+.scheduler-chevron {
+  color: var(--secondary);
+  font-size: 1.1rem;
+  transition: transform 0.15s ease;
+}
+
+.scheduler-trigger[aria-expanded="true"] .scheduler-chevron {
+  transform: rotate(180deg);
+}
+
+.scheduler-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(18, 32, 86, 0.16);
+}
+
+.scheduler-menu[hidden] {
+  display: none;
+}
+
+.scheduler-option {
+  position: relative;
+  width: 100%;
+  display: block;
+  border: 0;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  padding: 9px 10px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.scheduler-option:hover,
+.scheduler-option:focus-visible,
+.scheduler-option[aria-selected="true"] {
+  background: var(--tertiary);
+  outline: none;
+}
+
+.method-tooltip {
+  position: absolute;
+  z-index: 40;
+  right: calc(100% + 10px);
+  top: 50%;
+  width: 260px;
+  transform: translateY(-50%);
+  display: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(18, 32, 86, 0.24);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.method-tooltip::before {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 7px solid transparent;
+  border-left-color: var(--primary);
+}
+
+.method-tooltip b {
+  display: block;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.scheduler-option:hover .method-tooltip,
+.scheduler-option:focus-visible .method-tooltip {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .method-tooltip {
+    left: auto;
+    right: calc(100% + 8px);
+  }
+
+  .method-tooltip::before {
+    left: 100%;
+    right: auto;
+    border-right-color: transparent;
+    border-left-color: var(--primary);
+  }
+}
+
 .desk-buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
