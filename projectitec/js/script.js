@@ -5,10 +5,6 @@
 const schedulerSelect = document.querySelector(".desk-fields select");
 const quantumInput = document.querySelector(".desk-fields input");
 const buttons = document.querySelectorAll(".desk-buttons .btn");
-const schedulerTrigger = document.querySelector(".scheduler-trigger");
-const schedulerMenu = document.querySelector(".scheduler-menu");
-const schedulerOptions = document.querySelectorAll(".scheduler-option");
-const schedulerValue = document.querySelector(".scheduler-value");
 
 const startButton = buttons[0];
 const pauseButton = buttons[1];
@@ -620,44 +616,6 @@ resetButton.addEventListener("click", resetSimulation);
 // Changing the scheduler or quantum resets the simulation.
 schedulerSelect.addEventListener("change", resetSimulation);
 quantumInput.addEventListener("change", resetSimulation);
-
-function setSchedulerMenu(open) {
-    schedulerMenu.hidden = !open;
-    schedulerTrigger.setAttribute("aria-expanded", String(open));
-}
-
-schedulerTrigger.addEventListener("click", () => {
-    setSchedulerMenu(schedulerMenu.hidden);
-});
-
-schedulerOptions.forEach(option => {
-    option.addEventListener("click", () => {
-        const value = option.dataset.value;
-        schedulerSelect.value = value;
-        schedulerValue.innerHTML = option.querySelector(".option-name").innerHTML;
-
-        schedulerOptions.forEach(item => {
-            item.setAttribute("aria-selected", String(item === option));
-        });
-
-        setSchedulerMenu(false);
-        schedulerTrigger.focus();
-        schedulerSelect.dispatchEvent(new Event("change"));
-    });
-});
-
-document.addEventListener("click", event => {
-    if (!event.target.closest(".scheduler-picker")) {
-        setSchedulerMenu(false);
-    }
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        setSchedulerMenu(false);
-        schedulerTrigger.focus();
-    }
-});
 
 // Time Machine, Add Patient, severity input
 

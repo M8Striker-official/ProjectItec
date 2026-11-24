@@ -57,38 +57,25 @@
             <div class="wrap">
                 <div class="info-grid">
                     <div class="info-card">
-                        <span class="info-name">
-                            <span class="story">First Patient, First Care</span>
-                            <span class="os">First Come, First Served (FCFS)</span>
-                        </span>
+                        <span class="info-name">First Come, First Served (FCFS)</span>
                         <span class="info-value">
-                            <span class="story">Patients are attended to in the order they arrive at the hospital. The first patient to enter the waiting line is treated before the others, just like joining a queue at the reception desk.</span>
+                            <span class="story">Patients are attended to in the order they arrive at the hospital. Those who arrive first are placed at the front of the waiting line and receive treatment first.</span>
                             <span class="os">Processes are executed in the exact order they arrive in the ready queue. The first process to enter the queue gets CPU access first.</span>
-                        </span>
                     </div>
                     <div class="info-card">
-                        <span class="info-name">
-                            <span class="story">Shortest Treatment First</span>
-                            <span class="os">Shortest Job First</span>
-                        </span>
+                        <span class="info-name">Shortest Job First (SJF)</span>
                         <span class="info-value">
                             <span class="story">Patients who require shorter treatment times are attended to first. This allows the hospital to complete shorter procedures before moving on to longer treatments.</span>
                             <span class="os">The process with the shortest CPU burst time is selected first. This helps reduce the average waiting time of processes in the queue.</span>
                     </div>
                     <div class="info-card">
-                        <span class="info-name">
-                            <span class="story">Turn-Based Appointment</span>
-                            <span class="os">Round Robin</span>
-                        </span>
+                        <span class="info-name">Round Robin</span>
                         <span class="info-value">
                             <span class="story">Each patient receives a limited amount of time in the treatment room. If treatment is not completed within that period, the patient waits for another turn while the next patient is attended to.</span>
                             <span class="os">Each process receives a fixed amount of CPU time called a time quantum. If it is not finished, it returns to the ready queue to wait for its next turn.</span>
                     </div>
                     <div class="info-card">
-                        <span class="info-name">
-                            <span class="story">Priority</span>
-                            <span class="os">Priority Scheduling</span>
-                        </span>
+                        <span class="info-name">Priority Scheduling</span>
                         <span class="info-value">
                             <span class="story">Patients are attended to based on the urgency of their medical condition. Those with more critical conditions receive priority over patients with less urgent medical needs.</span>
                             <span class="os">Processes are selected based on their assigned priority levels. Higher-priority processes are executed before lower-priority ones.</span>

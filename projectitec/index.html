@@ -85,67 +85,12 @@
                             <span class="field-name">
                                 <span class="story">Priority Care Method</span><span class="os">Scheduler</span>
                             </span>
-                            <select class="scheduler-select" aria-label="Priority care method">
-                                <option value="FCFS">FCFS</option>
-                                <option value="SJF">SJF</option>
-                                <option value="Round Robin">Round Robin</option>
-                                <option value="Priority">Priority</option>
+                            <select>
+                                <option>FCFS</option>
+                                <option>SJF</option>
+                                <option>Round Robin</option>
+                                <option>Priority</option>
                             </select>
-                            <div class="scheduler-picker">
-                                <button type="button" class="scheduler-trigger" aria-haspopup="listbox" aria-expanded="false">
-                                    <span class="scheduler-value">
-                                        <span class="story">First Patient, First care</span>
-                                        <span class="os">FCFS</span>
-                                    </span>
-                                    <span class="scheduler-chevron" aria-hidden="true">⌄</span>
-                                </button>
-                                <div class="scheduler-menu" role="listbox" aria-label="Scheduling methods" hidden>
-                                    <button type="button" class="scheduler-option" role="option" aria-selected="true" data-value="FCFS">
-                                        <span class="option-name">
-                                            <span class="story">First Patient, First care</span>
-                                            <span class="os">FCFS</span>
-                                        </span>
-                                        <span class="method-tooltip">
-                                            <b><span class="story">First Come, First Served</span><span class="os">First-Come, First-Served (FCFS)</span></b>
-                                            <span class="story">Patients are treated in the exact order they arrive.</span>
-                                            <span class="os">Processes run in arrival order until each process completes. It is non-preemptive.</span>
-                                        </span>
-                                    </button>
-                                    <button type="button" class="scheduler-option" role="option" aria-selected="false" data-value="SJF">
-                                        <span class="option-name">
-                                            <span class="story">Shortest Treatment First</span>
-                                            <span class="os">SJF</span>
-                                        </span>
-                                        <span class="method-tooltip">
-                                            <b><span class="story">Shortest Treatment First</span><span class="os">Shortest Job First (SJF)</span></b>
-                                            <span class="story">The patient with the shortest remaining treatment time is seen next.</span>
-                                            <span class="os">The ready process with the shortest burst time runs next. It is non-preemptive here.</span>
-                                        </span>
-                                    </button>
-                                    <button type="button" class="scheduler-option" role="option" aria-selected="false" data-value="Round Robin">
-                                        <span class="option-name">
-                                            <span class="story">Turn-Based Appointment</span>
-                                            <span class="os">Round Robin</span>
-                                        </span>
-                                        <span class="method-tooltip">
-                                            <b><span class="story">Turn-Based Appointments</span><span class="os">Round Robin (RR)</span></b>
-                                            <span class="story">Each patient receives a short turn, then moves back to the waiting room.</span>
-                                            <span class="os">Each process receives one time quantum, then returns to the ready queue if unfinished.</span>
-                                        </span>
-                                    </button>
-                                    <button type="button" class="scheduler-option" role="option" aria-selected="false" data-value="Priority">
-                                        <span class="option-name">
-                                            <span class="story">Highest Priority Care</span>
-                                            <span class="os">Priority</span>
-                                        </span>
-                                        <span class="method-tooltip">
-                                            <b><span class="story">Highest Priority Care</span><span class="os">Priority Scheduling</span></b>
-                                            <span class="story">The patient with the lowest severity number is treated as the highest priority.</span>
-                                            <span class="os">The ready process with the smallest priority number runs next. Lower number means higher priority.</span>
-                                        </span>
-                                    </button>
-                                </div>
-                            </div>
                         </label>
                         <label>
                             <span class="field-name">
