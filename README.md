@@ -346,7 +346,6 @@ console.log(simulate(WORKLOADS[0].processes,'FCFS',QUANTUM))"
 - `Processes.html` and `KernelLogs.html` are placeholders.
 - The Overview simulator uses one CPU burst per process, and SJF and Priority are non-preemptive there. I/O is covered on the Threads and Scheduler pages.
 - The Threads page uses a fixed seed of two processes (P1, P2) and five demo threads.
-- The nav label on `Threads.html` says "Priority Care Director" while other pages say "Priority Care Method".
 - Data is not saved; refreshing the page resets everything.
 
 ---
