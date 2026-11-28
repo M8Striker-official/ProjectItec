@@ -120,17 +120,6 @@ function runBenchmark() {
         .join("");
 }
 
-// The patients currently on the Overview page -> table #compareBody
-// (they only have one CPU burst each, so there is no I/O in this comparison)
-function compareMyPatients() {
-    if (typeof patients === "undefined") return;   // this page has no patients list
-    const workload = patients.map(p => ({ arrival: p.arrival, priority: p.priority ?? 99, bursts: [p.burst] }));
-    const quantum = Math.max(1, Number(document.querySelector(".desk-fields input").value) || QUANTUM);
-
-    document.getElementById("compareBody").innerHTML =
-        benchmarkRows(bothViews("Your patients", "Current processes"), workload, quantum);
-}
-
 // ===== VIEW ONE RUN: input data + Gantt chart (CPU and I/O) + metrics =====
 
 // Turns [1,1,1,0,2,2] into segments: P1 0-3, idle 3-4, P2 4-6 (0 = idle).
@@ -203,13 +192,11 @@ function nextRun() {
 // Each page only wires up the parts it actually has.
 if (typeof document !== "undefined") {
     const runBtn = document.getElementById("runBench");
-    const compareBtn = document.getElementById("compareBtn");
 
     if (runBtn) runBtn.addEventListener("click", runBenchmark);
     if (document.getElementById("benchBody")) runBenchmark();
     const workloadFilter = document.getElementById("workloadFilter");
     if (workloadFilter) workloadFilter.addEventListener("change", runBenchmark);
-    if (compareBtn) compareBtn.addEventListener("click", compareMyPatients);
 
     const viewWorkload = document.getElementById("viewWorkload");
     if (viewWorkload) {
