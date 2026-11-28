@@ -358,7 +358,7 @@ console.log(simulate(WORKLOADS[0].processes,'FCFS',QUANTUM))"
 | Name | GitHub | Role |
 |---|---|---|
 | Adam Crian Catungal | [@M8Striker-official](https://github.com/M8Striker-official) | Scheduler, Threads, and Benchmark (`threads.js`, `script.js`, `benchmark.js`  |
-| Wilgerson Margarse | [@WilMrgsCVSU]((https://github.com/WilMrgsCVSU)) | Scheduler, Threads, Benchmark (`threads.js`, `script.js`, `benchmark.js`) |
+| Wilgerson Margarse | [@WilMrgsCVSU](https://github.com/WilMrgsCVSU) | Scheduler, Threads, Benchmark (`threads.js`, `script.js`, `benchmark.js`) |
 | Denzel Dan Artisola | [@dnthings](https://github.com/dnthings) | Simulator logic (`script.js`) |
 
 **Section:** BSIT2-5 · **Instructor:** AIZA E. BIHIS · **Term:** 2026-2027
