@@ -121,11 +121,11 @@ text-based operating system simulator. It demonstrates the kernel, processes, th
 
 | Page | Preview |
 |---|---|
-| Overview: Story View | `docs/overview-story.png` |
-| Overview: OS View | `docs/overview-os.png` |
-| Gantt chart & PCB table | `docs/gantt-pcb.png` |
-| Threads: CPU/I/O lanes | `docs/threads.png` |
-| Benchmark table | `docs/benchmark.png` |
+| Overview: Story View | ![Overview Story View](docs/overview-story.png) |
+| Overview: OS View | ![Overview OS View](docs/overview-os.png) |
+| Gantt chart & PCB table | ![Gantt chart and PCB table](docs/gantt-pcb.png) |
+| Threads: CPU/I/O lanes | ![Threads page](docs/threads.png) |
+| Benchmark table | ![Benchmark table](docs/benchmark.png) |
 
 ---
 
