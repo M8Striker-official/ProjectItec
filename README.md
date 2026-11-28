@@ -111,7 +111,7 @@ text-based operating system simulator. It demonstrates the kernel, processes, th
 - **Single-run inspector** with input dataset, CPU and I/O Gantt charts, and final metrics
 - "Next run" button to step through all 12 runs
 
-- ### Placeholder pages
+### Placeholder pages
 - `Processes.html` and `KernelLogs.html` currently contain the page banner only.
 ---
 
@@ -342,7 +342,7 @@ console.log(simulate(WORKLOADS[0].processes,'FCFS',QUANTUM))"
 
 ## ⚠️ Known Limitations & Roadmap
 
-**Limitations** *(delete what you fix)*
+**Limitations**
 - `Processes.html` and `KernelLogs.html` are placeholders.
 - The Overview simulator uses one CPU burst per process, and SJF and Priority are non-preemptive there. I/O is covered on the Threads and Scheduler pages.
 - The Threads page uses a fixed seed of two processes (P1, P2) and five demo threads.
