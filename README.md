@@ -9,7 +9,6 @@
 
 **Course:** ITEC 55 · Story Kernel Project
 
-<!-- ADD: screenshot or GIF of the Overview page -->
 ![MediQueue Overview](docs/overview.png)
 
 🔗 **Live demo:** (https://m8striker-official.github.io/ProjectItec/index.html)
@@ -40,7 +39,6 @@
 
 ## 📖 About the Project
 
-<!-- ADD: 2-3 sentences. What is MediQueue? What problem does it solve? -->
 MediQueue is a scenario-driven mini-os simulator, where we designed and implemented a simplified, 
 text-based operating system simulator. It demonstrates the kernel, processes, threads, and CPU scheduling by telling the story of a hospital: patients (processes) wait in a waiting room (ready queue), see a doctor (CPU), visit the laboratory (I/O device), and are discharged (terminated). A toggle switches every page between **Story View** and **OS View**.
 
@@ -54,8 +52,6 @@ text-based operating system simulator. It demonstrates the kernel, processes, th
 ---
 
 ## 🔁 Story ↔ OS Mapping
-
-<!-- EDIT: add or remove rows to match your pages -->
 
 | Hospital (Story View) | Operating System (OS View) |
 |---|---|
@@ -81,8 +77,6 @@ text-based operating system simulator. It demonstrates the kernel, processes, th
 ---
 
 ## ✨ Features
-
-<!-- EDIT: keep what is true for your final version, delete the rest -->
 
 - **Story / OS view toggle** on every page
 - Switch between Story View and OS View on every page using the top-bar switch.
@@ -116,8 +110,6 @@ text-based operating system simulator. It demonstrates the kernel, processes, th
 ---
 
 ## 🖼 Screenshots
-
-<!-- ADD: put images in a docs/ folder and match the filenames -->
 
 | Page | Preview |
 |---|---|
@@ -224,8 +216,6 @@ npx serve .
 ---
 
 ## 🎛 Configuration
-
-<!-- EDIT: update values if you changed them -->
 
 | Parameter | File | Default |
 |---|---|---|
@@ -360,7 +350,7 @@ console.log(simulate(WORKLOADS[0].processes,'FCFS',QUANTUM))"
 | Wilgerson Margarse | [@WilMrgsCVSU](https://github.com/WilMrgsCVSU) | Scheduler, Threads, Benchmark (`threads.js`, `script.js`, `benchmark.js`) |
 | Denzel Dan Artisola | [@dnthings](https://github.com/dnthings) | Simulator logic (`script.js`) |
 
-**Section:** BSIT2-5 · **Instructor:** AIZA E. BIHIS · **Term:** 2026-2027
+**Section:** BSIT2-5 · **Instructor:** MS. AIZA E. BIHIS | MR. MIGUEL JOIE S. POLINES · **Term:** 2026-2027
 
 ---
 
